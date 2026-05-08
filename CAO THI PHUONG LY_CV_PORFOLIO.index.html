@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI/UX cho Graphic Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0e0e0e;
+    --paper: #f5f0e8;
+    --accent: #c84b31;
+    --accent2: #2d6a4f;
+    --muted: #8a7f72;
+    --card: #ffffff;
+    --border: #d4cfc6;
+    --highlight: #ffd166;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    padding: 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 6vw, 80px);
+    line-height: 1.05;
+    font-weight: 700;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-subtitle {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 400px;
+    margin-bottom: 48px;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 16px 32px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+
+  .hero-cta:hover {
+    background: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .hero-right {
+    background: var(--ink);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* Animated diagram in hero */
+  .diagram-container {
+    position: relative;
+    width: 320px;
+    height: 320px;
+  }
+
+  .diagram-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(245,240,232,0.15);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: rotate 20s linear infinite;
+  }
+
+  .diagram-ring:nth-child(1) { width: 320px; height: 320px; animation-duration: 25s; }
+  .diagram-ring:nth-child(2) { width: 240px; height: 240px; animation-duration: 18s; animation-direction: reverse; }
+  .diagram-ring:nth-child(3) { width: 160px; height: 160px; animation-duration: 12s; }
+
+  .diagram-center {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: var(--paper);
+  }
+
+  .diagram-center .big { font-family: 'Playfair Display', serif; font-size: 48px; font-weight: 700; }
+  .diagram-center .small { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; margin-top: 4px; }
+
+  .orbit-dot {
+    position: absolute;
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform-origin: 0 0;
+  }
+
+  .orbit-label {
+    position: absolute;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: rgba(245,240,232,0.6);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  @keyframes rotate { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+  /* SECTION SHARED */
+  section { padding: 100px 60px; }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  /* COMPARISON */
+  .comparison-section {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .comparison-section .section-label { color: rgba(245,240,232,0.4); }
+  .comparison-section .section-label::after { background: rgba(245,240,232,0.1); }
+
+  .comparison-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 0;
+    margin-top: 60px;
+    align-items: start;
+  }
+
+  .comp-card {
+    padding: 40px;
+    border: 1px solid rgba(245,240,232,0.1);
+    transition: border-color 0.3s;
+  }
+
+  .comp-card:hover { border-color: var(--accent); }
+
+  .comp-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+
+  .comp-card .role { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 2px; color: var(--accent); text-transform: uppercase; margin-bottom: 32px; }
+
+  .comp-row {
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(245,240,232,0.08);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .comp-row .label { font-weight: 500; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: rgba(245,240,232,0.4); margin-bottom: 4px; }
+  .comp-row .value { color: rgba(245,240,232,0.85); }
+
+  .comp-vs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-style: italic;
+    color: var(--muted);
+    writing-mode: vertical-rl;
+    letter-spacing: 4px;
+  }
+
+  /* PROCESS */
+  .process-section { background: var(--paper); }
+
+  .process-track {
+    margin-top: 60px;
+    position: relative;
+  }
+
+  .process-line {
+    position: absolute;
+    top: 32px;
+    left: 32px;
+    right: 32px;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+    position: relative;
+  }
+
+  .step {
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .step-num {
+    width: 64px; height: 64px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    background: var(--paper);
+    margin-bottom: 20px;
+    transition: all 0.3s;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step:hover .step-num,
+  .step.active .step-num {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+    transform: scale(1.1);
+  }
+
+  .step.active .step-num { background: var(--accent); border-color: var(--accent); }
+
+  .step-title {
+    font-weight: 500;
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+
+  .step-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .step-detail {
+    margin-top: 48px;
+    padding: 40px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    display: none;
+    animation: fadeUp 0.4s ease;
+  }
+
+  .step-detail.visible { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; align-items: start; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .detail-meta { }
+  .detail-meta h3 { font-family: 'Playfair Display', serif; font-size: 32px; margin-bottom: 8px; }
+  .detail-meta .emoji { font-size: 40px; display: block; margin-bottom: 16px; }
+  .detail-meta p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+  .detail-content { }
+  .detail-content h4 { font-size: 11px; font-family: 'DM Mono', monospace; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+
+  .output-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .pill {
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+
+  .pill:hover { border-color: var(--accent); color: var(--accent); }
+
+  .tool-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tool-tag {
+    padding: 6px 14px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 1px;
+  }
+
+  /* CONCEPTS */
+  .concepts-section { background: #1a1a1a; color: var(--paper); }
+  .concepts-section .section-label { color: rgba(255,255,255,0.3); }
+  .concepts-section .section-label::after { background: rgba(255,255,255,0.08); }
+
+  .concepts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.06);
+    margin-top: 60px;
+  }
+
+  .concept-card {
+    background: #1a1a1a;
+    padding: 32px;
+    transition: background 0.3s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .concept-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--accent);
+    transition: height 0.3s;
+  }
+
+  .concept-card:hover { background: #222; }
+  .concept-card:hover::before { height: 100%; }
+
+  .concept-abbr {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.1);
+    margin-bottom: 16px;
+    display: block;
+    transition: color 0.3s;
+  }
+
+  .concept-card:hover .concept-abbr { color: rgba(200,75,49,0.3); }
+
+  .concept-name {
+    font-weight: 500;
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+
+  .concept-def {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.7;
+  }
+
+  .concept-example {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.04);
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    color: var(--highlight);
+    border-left: 2px solid var(--highlight);
+  }
+
+
+
+  /* KEY QUOTE */
+  .quote-section {
+    background: var(--accent);
+    color: var(--paper);
+    padding: 80px 60px;
+    text-align: center;
+  }
+
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 3.5vw, 44px);
+    font-style: italic;
+    line-height: 1.3;
+    max-width: 800px;
+    margin: 0 auto 32px;
+  }
+
+  .quote-comparison {
+    display: inline-flex;
+    gap: 40px;
+    font-size: 13px;
+    font-family: 'DM Mono', monospace;
+    opacity: 0.85;
+    letter-spacing: 0.5px;
+  }
+
+  .quote-comparison span { padding-bottom: 2px; border-bottom: 1px solid rgba(245,240,232,0.4); }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: rgba(245,240,232,0.4);
+    padding: 40px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  footer strong { color: var(--paper); }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 60px;
+    background: rgba(245,240,232,0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  .hero { padding-top: 80px; }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 60px 24px; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 60px 24px; }
+    .hero-right { height: 300px; }
+    .comparison-grid { grid-template-columns: 1fr; }
+    .comp-vs { writing-mode: horizontal-tb; padding: 20px 0; }
+    .process-steps { grid-template-columns: repeat(3, 1fr); }
+    .concepts-grid { grid-template-columns: 1fr 1fr; }
+    .roadmap-timeline { padding-left: 20px; }
+    .roadmap-item { padding-left: 36px; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+    .quote-comparison { flex-direction: column; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">UI<span>/</span>UX</div>
+  <ul class="nav-links">
+    <li><a href="#so-sanh">So Sánh</a></li>
+    <li><a href="#quy-trinh">Quy Trình</a></li>
+    <li><a href="#khai-niem">Khái Niệm</a></li>
+
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Dành cho Graphic Designer</div>
+    <h1>Từ <em>đẹp</em><br>đến <em>dùng được</em></h1>
+    <p class="hero-subtitle">Bạn đã có nửa kỹ năng rồi. Phần còn lại là học cách lắng nghe người dùng — và thiết kế có lý do.</p>
+    <a href="#so-sanh" class="hero-cta">Bắt đầu khám phá →</a>
+  </div>
+  <div class="hero-right">
+    <div class="diagram-container">
+      <div class="diagram-ring"></div>
+      <div class="diagram-ring"></div>
+      <div class="diagram-ring"></div>
+      <div class="diagram-center">
+        <div class="big">UX</div>
+        <div class="small">User First</div>
+      </div>
+    </div>
+    <div style="position:absolute; top:20%; right:12%; font-family:'DM Mono',monospace; font-size:10px; color:rgba(245,240,232,0.4); letter-spacing:2px; text-transform:uppercase;">Research</div>
+    <div style="position:absolute; bottom:25%; left:10%; font-family:'DM Mono',monospace; font-size:10px; color:rgba(245,240,232,0.4); letter-spacing:2px; text-transform:uppercase;">Prototype</div>
+    <div style="position:absolute; top:55%; right:8%; font-family:'DM Mono',monospace; font-size:10px; color:rgba(200,75,49,0.7); letter-spacing:2px; text-transform:uppercase;">Iterate</div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section id="so-sanh" class="comparison-section">
+  <div class="section-label">01 — So Sánh</div>
+  <h2 style="color:var(--paper)">Graphic Design<br><em style="color:var(--accent)">vs</em> UI/UX Design</h2>
+
+  <div class="comparison-grid">
+    <div class="comp-card">
+      <h3 style="color:var(--paper)">Graphic Design</h3>
+      <div class="role">Thiết kế thị giác</div>
+      <div class="comp-row">
+        <div class="label">Mục tiêu</div>
+        <div class="value">Truyền đạt thông điệp, gây ấn tượng thị giác</div>
+      </div>
+      <div class="comp-row">
+        <div class="label">Đầu ra</div>
+        <div class="value">Poster, brochure, logo, ấn phẩm in</div>
+      </div>
+      <div class="comp-row">
+        <div class="label">Người dùng</div>
+        <div class="value">Xem thụ động — không tương tác</div>
+      </div>
+      <div class="comp-row">
+        <div class="label">Thành công khi</div>
+        <div class="value">"Ôi đẹp quá!" ✨</div>
+      </div>
+      <div class="comp-row">
+        <div class="label">Công cụ chính</div>
+        <div class="value">Illustrator, Photoshop, InDesign</div>
+      </div>
+    </div>
+
+    <div class="comp-vs">versus</div>
+
+    <div class="comp-card">
+      <h3 style="color:var(--paper)">UI/UX Design</h3>
+      <div class="role">Thiết kế trải nghiệm</div>
+      <div class="comp-row">
+        <div class="label">Mục tiêu</div>
+        <div class="value">Giải quyết vấn đề thực tế của người dùng</div>
+      </div>
+      <div class="comp-row">
+        <div class="label">Đầu ra</div>
+        <div class="value">App, website, sản phẩm số tương tác</div>
+      </div>
+      <div class="comp-row">
+        <div class="label">Người dùng</div>
+        <div class="value">Tương tác chủ động — click, vuốt, nhập</div>
+      </div>
+      <div class="comp-row">
+        <div class="label">Thành công khi</div>
+        <div class="value">"Dùng dễ quá, tôi tìm được ngay!" 🎯</div>
+      </div>
+      <div class="comp-row">
+        <div class="label">Công cụ chính</div>
+        <div class="value">Figma, Maze, Miro, Notion</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="quy-trinh" class="process-section">
+  <div class="section-label">02 — Quy Trình</div>
+  <h2>Quy Trình Design<br>Thinking</h2>
+  <p style="color:var(--muted); margin-top:12px; font-size:15px;">Nhấn vào từng bước để xem chi tiết</p>
+
+  <div class="process-track">
+    <div class="process-line"></div>
+    <div class="process-steps" id="processSteps">
+
+      <div class="step" onclick="showStep(0)">
+        <div class="step-num">01</div>
+        <div class="step-title">Research</div>
+        <div class="step-desc">Nghiên cứu người dùng và bối cảnh</div>
+      </div>
+
+      <div class="step" onclick="showStep(1)">
+        <div class="step-num">02</div>
+        <div class="step-title">Define</div>
+        <div class="step-desc">Xác định vấn đề cần giải quyết</div>
+      </div>
+
+      <div class="step" onclick="showStep(2)">
+        <div class="step-num">03</div>
+        <div class="step-title">Ideate</div>
+        <div class="step-desc">Lên ý tưởng và giải pháp</div>
+      </div>
+
+      <div class="step" onclick="showStep(3)">
+        <div class="step-num">04</div>
+        <div class="step-title">Prototype</div>
+        <div class="step-desc">Làm bản mẫu trong Figma</div>
+      </div>
+
+      <div class="step" onclick="showStep(4)">
+        <div class="step-num">05</div>
+        <div class="step-title">Test</div>
+        <div class="step-desc">Kiểm tra với người dùng thật</div>
+      </div>
+
+      <div class="step" onclick="showStep(5)">
+        <div class="step-num">06</div>
+        <div class="step-title">Handoff</div>
+        <div class="step-desc">Bàn giao cho developer</div>
+      </div>
+
+    </div>
+
+    <div class="step-detail" id="stepDetail"></div>
+  </div>
+</section>
+
+<!-- CONCEPTS -->
+<section id="khai-niem" class="concepts-section">
+  <div class="section-label">03 — Khái Niệm</div>
+  <h2 style="color:var(--paper)">Từ Điển<br><em style="color:var(--accent)">UI/UX</em></h2>
+
+  <div class="concepts-grid">
+    <div class="concept-card">
+      <span class="concept-abbr">UX</span>
+      <div class="concept-name">User Experience</div>
+      <div class="concept-def">Toàn bộ cảm giác và trải nghiệm khi người dùng tương tác với sản phẩm — từ lúc mở app đến lúc tắt đi.</div>
+      <div class="concept-example">VD: Đặt xe Grab từ lúc mở app → chọn điểm đến → xác nhận → đợi tài xế</div>
+    </div>
+
+    <div class="concept-card">
+      <span class="concept-abbr">UI</span>
+      <div class="concept-name">User Interface</div>
+      <div class="concept-def">Phần nhìn thấy và chạm được — màu sắc, button, typography, layout, icon trên màn hình.</div>
+      <div class="concept-example">VD: Button màu xanh "Đặt ngay", thanh tìm kiếm, menu bottom navigation</div>
+    </div>
+
+    <div class="concept-card">
+      <span class="concept-abbr">WF</span>
+      <div class="concept-name">Wireframe</div>
+      <div class="concept-def">Bản phác thảo bố cục — chỉ có hình hộp, chữ placeholder. Không màu, không đẹp. Dùng để xác định cấu trúc.</div>
+      <div class="concept-example">VD: Các hộp xám xác định vị trí ảnh, tiêu đề, nút CTA</div>
+    </div>
+
+    <div class="concept-card">
+      <span class="concept-abbr">PT</span>
+      <div class="concept-name">Prototype</div>
+      <div class="concept-def">Bản mẫu tương tác được — có thể click, vuốt, chuyển trang. Mô phỏng sản phẩm thật mà chưa cần code.</div>
+      <div class="concept-example">VD: File Figma có thể click vào button và chuyển sang màn hình tiếp theo</div>
+    </div>
+
+    <div class="concept-card">
+      <span class="concept-abbr">UF</span>
+      <div class="concept-name">User Flow</div>
+      <div class="concept-def">Sơ đồ hành trình — người dùng đi qua những màn hình nào, bấm vào đâu để hoàn thành mục tiêu.</div>
+      <div class="concept-example">VD: Đăng nhập → Màn hình chính → Chọn sản phẩm → Giỏ hàng → Thanh toán</div>
+    </div>
+
+    <div class="concept-card">
+      <span class="concept-abbr">PS</span>
+      <div class="concept-name">User Persona</div>
+      <div class="concept-def">Nhân vật đại diện cho nhóm người dùng mục tiêu — có tên, tuổi, nghề nghiệp, nỗi đau và mục tiêu.</div>
+      <div class="concept-example">VD: "Nam, 28t, nhân viên văn phòng, hay quên đặt đồ ăn trưa vì bận họp"</div>
+    </div>
+
+    <div class="concept-card">
+      <span class="concept-abbr">DS</span>
+      <div class="concept-name">Design System</div>
+      <div class="concept-def">Bộ quy tắc + components dùng chung — màu, font, spacing, button, form. Đảm bảo nhất quán toàn sản phẩm.</div>
+      <div class="concept-example">VD: Material Design (Google), Human Interface Guidelines (Apple)</div>
+    </div>
+
+    <div class="concept-card">
+      <span class="concept-abbr">A11Y</span>
+      <div class="concept-name">Accessibility</div>
+      <div class="concept-def">Thiết kế cho mọi người — kể cả người khiếm thị, khiếm thính, hay người dùng bàn phím thay vì chuột.</div>
+      <div class="concept-example">VD: Contrast ratio đủ cao, có alt text cho ảnh, hỗ trợ screen reader</div>
+    </div>
+
+    <div class="concept-card">
+      <span class="concept-abbr">HO</span>
+      <div class="concept-name">Handoff</div>
+      <div class="concept-def">Giai đoạn bàn giao file Figma cho developer — với đầy đủ spacing, font size, màu sắc chính xác để code.</div>
+      <div class="concept-example">VD: Export Figma với Inspect panel, chú thích spacing 16px, màu #C84B31</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote-section">
+  <p class="quote-text">"Graphic Designer hỏi đẹp không — UX Designer hỏi dùng được không. Designer giỏi hỏi cả hai."</p>
+  <div class="quote-comparison">
+    <span>Đẹp → Graphic Design</span>
+    <span>Dùng được → UX Design</span>
+    <span>Cả hai → Bạn sẽ là</span>
+  </div>
+</section>
+
+
+<footer>
+  <div><strong>UI/UX Guide</strong> — Dành cho Graphic Designer Việt Nam</div>
+  <div>Research → Define → Ideate → Prototype → Test → Handoff</div>
+</footer>
+
+<script>
+const stepData = [
+  {
+    emoji: "🔍",
+    title: "Research",
+    desc: "Trước khi vẽ bất cứ thứ gì, bạn phải hiểu người dùng. Họ là ai? Gặp khó khăn gì? Dùng sản phẩm trong hoàn cảnh nào?",
+    outputs: ["User Persona", "User Journey Map", "Competitive Analysis", "Survey Data"],
+    tools: ["Google Forms", "Maze", "Hotjar", "Notion"]
+  },
+  {
+    emoji: "📌",
+    title: "Define",
+    desc: "Tổng hợp dữ liệu research để viết ra bài toán rõ ràng. Một Problem Statement tốt giúp cả team đi đúng hướng.",
+    outputs: ["Problem Statement", "HMW Questions", "Affinity Map", "Insight Summary"],
+    tools: ["Miro", "FigJam", "Notion", "Whimsical"]
+  },
+  {
+    emoji: "💡",
+    title: "Ideate",
+    desc: "Brainstorm càng nhiều giải pháp càng tốt — chưa cần đẹp. Mục tiêu là phá vỡ tư duy mặc định và tìm góc nhìn mới.",
+    outputs: ["Sketches", "User Flow", "Sitemap", "Feature List"],
+    tools: ["Bút + giấy", "FigJam", "Miro", "Whimsical"]
+  },
+  {
+    emoji: "🖼️",
+    title: "Prototype",
+    desc: "Đây là phần gần Graphic Design nhất! Từ wireframe xám trắng → mockup có màu sắc → prototype có thể click được.",
+    outputs: ["Wireframe", "Mockup", "Interactive Prototype", "Design System"],
+    tools: ["Figma", "Adobe XD", "ProtoPie", "Framer"]
+  },
+  {
+    emoji: "🧪",
+    title: "Test",
+    desc: "Cho người dùng thật dùng thử prototype. Quan sát họ bị 'kẹt' ở đâu. Đây là bước nhiều designer hay bỏ qua nhất!",
+    outputs: ["Usability Test Report", "Bug List", "Iteration Plan", "A/B Test Results"],
+    tools: ["Maze", "UserTesting", "Lookback", "Google Meet"]
+  },
+  {
+    emoji: "🚀",
+    title: "Handoff",
+    desc: "Bàn giao file Figma đầy đủ cho developer. Mọi spacing, màu sắc, font size phải được chú thích rõ ràng và chính xác.",
+    outputs: ["Annotated Figma File", "Design Tokens", "Style Guide", "Component Library"],
+    tools: ["Figma Inspect", "Zeplin", "Storybook", "Notion"]
+  }
+];
+
+function showStep(index) {
+  const steps = document.querySelectorAll('.step');
+  steps.forEach((s, i) => {
+    s.classList.toggle('active', i === index);
+  });
+
+  const detail = document.getElementById('stepDetail');
+  const data = stepData[index];
+
+  detail.innerHTML = `
+    <div class="detail-meta">
+      <span class="emoji">${data.emoji}</span>
+      <h3>${data.title}</h3>
+      <p>${data.desc}</p>
+    </div>
+    <div class="detail-content">
+      <h4>Đầu ra (Outputs)</h4>
+      <div class="output-pills">
+        ${data.outputs.map(o => `<div class="pill">${o}</div>`).join('')}
+      </div>
+      <h4>Công cụ thường dùng</h4>
+      <div class="tool-list">
+        ${data.tools.map(t => `<div class="tool-tag">${t}</div>`).join('')}
+      </div>
+    </div>
+  `;
+
+  detail.classList.add('visible');
+  detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// Smooth scroll for nav links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
